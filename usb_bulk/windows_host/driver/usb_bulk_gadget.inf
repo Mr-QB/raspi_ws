@@ -1,0 +1,37 @@
+;
+; USB Bulk Transport Device WinUSB Installation INF
+;
+[Version]
+Signature   = "$Windows NT$"
+Class       = USBDevice
+ClassGUID   = {88BAE032-5A81-49f0-BC3D-A4FF138216D6}
+Provider    = %ManufacturerName%
+CatalogFile = usb_bulk_gadget.cat
+DriverVer   = 08/02/2026,1.0.0.0
+PnpLockdown = 1
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64
+
+[Standard.NTamd64]
+%DeviceName% = USB_Install, USB\VID_1D6B&PID_0104&MI_04
+%DeviceName% = USB_Install, USB\VID_1D6B&PID_0104&MI_02
+%DeviceName% = USB_Install, USB\VID_1D6B&PID_0105
+
+[USB_Install]
+Include = winusb.inf
+Needs   = WINUSB.NT
+
+[USB_Install.Services]
+Include = winusb.inf
+Needs   = WINUSB.NT.Services
+
+[USB_Install.HW]
+AddReg = USB_Install_HW_AddReg
+
+[USB_Install_HW_AddReg]
+HKR,,DeviceInterfaceGUIDs,0x00010000,"{1350A41D-E593-41A4-9B16-F3316715F5C0}"
+
+[Strings]
+ManufacturerName = "Raspberry Pi Foundation"
+DeviceName       = "Raspberry Pi USB Bulk Transport Device"
